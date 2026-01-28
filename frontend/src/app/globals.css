@@ -1,0 +1,257 @@
+@import url('https://fonts.googleapis.com/css2?family=Questrial:wght@400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Clean Apple-style theme - black, white, grey only */
+    --background: 0 0% 0%;         /* Pure black */
+    --foreground: 0 0% 100%;       /* Pure white */
+    --card: 0 0% 3%;               /* Very dark grey */
+    --card-foreground: 0 0% 100%;  /* Pure white */
+    --popover: 0 0% 3%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 0 0% 100%;          /* White primary */
+    --primary-foreground: 0 0% 0%; /* Black text on white */
+    --secondary: 0 0% 10%;         /* Dark grey */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 5%;              /* Muted dark grey */
+    --muted-foreground: 0 0% 60%;  /* Light grey text */
+    --accent: 0 0% 15%;            /* Medium grey */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 0% 20%;       /* Dark grey for danger (no red) */
+    --destructive-foreground: 0 0% 100%;
+    --success: 0 0% 100%;          /* White for success */
+    --success-foreground: 0 0% 0%;
+    --border: 0 0% 15%;            /* Border grey */
+    --input: 0 0% 8%;              /* Input background */
+    --ring: 0 0% 100%;             /* White focus ring */
+    --radius: 8px;                 /* Consistent radius */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'Questrial', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #000000 !important; /* Pure black background */
+    color: #ffffff; /* Pure white text */
+    overflow: hidden; /* Prevent scrolling */
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Questrial', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+  }
+
+  p, span, div {
+    font-family: 'Questrial', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+@layer components {
+  /* Apple-style Market Card */
+  .apple-market-card {
+    @apply bg-card border border-border rounded-lg p-6;
+    @apply transition-all duration-200 ease-out;
+    @apply hover:bg-accent/30;
+  }
+
+  /* Apple-style Buttons */
+  .apple-btn-primary {
+    @apply bg-white text-black font-medium px-6 py-3 rounded-lg;
+    @apply transition-all duration-200 ease-out;
+    @apply hover:bg-gray-100 active:scale-95 active:bg-gray-200;
+    @apply focus:outline-none focus:ring-2 focus:ring-white/50;
+    font-family: 'Questrial', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .apple-btn-secondary {
+    @apply bg-secondary border border-border text-white font-medium px-6 py-3 rounded-lg;
+    @apply transition-all duration-200 ease-out;
+    @apply hover:bg-accent active:scale-95;
+    @apply focus:outline-none focus:ring-2 focus:ring-border;
+    font-family: 'Questrial', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .apple-btn-success {
+    @apply bg-white text-black font-medium px-6 py-3 rounded-lg;
+    @apply transition-all duration-200 ease-out;
+    @apply hover:bg-gray-100 active:scale-95;
+    @apply focus:outline-none focus:ring-2 focus:ring-white/50;
+    font-family: 'Questrial', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .apple-btn-danger {
+    @apply bg-gray-800 border border-gray-600 text-white font-medium px-6 py-3 rounded-lg;
+    @apply transition-all duration-200 ease-out;
+    @apply hover:bg-gray-700 active:scale-95;
+    @apply focus:outline-none focus:ring-2 focus:ring-gray-500;
+    font-family: 'Questrial', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  /* Apple-style Stats Cards */
+  .apple-stats-card {
+    @apply bg-card border border-border rounded-lg p-6;
+    @apply transition-all duration-200 ease-out;
+  }
+
+  /* Price indicators - using only white/grey */
+  .price-up {
+    @apply text-white font-medium;
+    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+  }
+
+  .price-down {
+    @apply text-gray-400 font-medium;
+    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+  }
+
+  .price-neutral {
+    @apply text-gray-500 font-medium;
+    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+  }
+
+  /* Countdown timer */
+  .countdown-timer {
+    @apply text-white font-medium text-lg;
+    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+  }
+
+  /* Live indicator */
+  .live-indicator {
+    @apply flex items-center space-x-2;
+  }
+
+  .live-dot {
+    @apply w-2 h-2 rounded-full bg-white animate-pulse;
+  }
+}
+
+@layer utilities {
+  /* Font utilities */
+  .font-questrial {
+    font-family: 'Questrial', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .font-sf-mono {
+    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+  }
+
+  /* Apple-style clean effects */
+  .apple-card {
+    @apply bg-card border border-border rounded-lg;
+    @apply transition-all duration-200 ease-out;
+  }
+
+  .apple-card:hover {
+    @apply bg-accent/20;
+  }
+
+  .apple-panel {
+    @apply bg-card border-0;
+  }
+
+  .apple-button {
+    @apply bg-white text-black font-medium rounded-lg;
+    @apply transition-all duration-200 ease-out;
+    @apply hover:bg-gray-100 active:scale-95;
+    font-family: 'Questrial', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .apple-input {
+    @apply bg-input border border-border rounded-lg text-white;
+    @apply focus:border-white/40 transition-all duration-200;
+    font-family: 'Questrial', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .apple-nav {
+    @apply bg-background border-b border-border;
+  }
+
+  /* Clean shadow effects */
+  .apple-shadow {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  .apple-shadow-lg {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Notification animations */
+  @keyframes slideIn {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideOut {
+    from {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+  }
+}
+
+/* Wallet adapter styles - Apple design */
+.wallet-adapter-button {
+  @apply apple-btn-primary !important;
+}
+
+.wallet-adapter-button:not([disabled]):hover {
+  @apply !bg-gray-100 !important;
+}
+
+.wallet-adapter-modal {
+  @apply !bg-card !border !border-border !rounded-lg !important;
+  font-family: 'Questrial', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+.wallet-adapter-modal-overlay {
+  @apply !bg-black/50 !important;
+}
+
+.wallet-adapter-modal-title {
+  @apply !text-white !important;
+  font-family: 'Questrial', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+.wallet-adapter-modal-list {
+  @apply !bg-transparent !important;
+}
+
+.wallet-adapter-modal-list-item {
+  @apply !bg-secondary !text-white !border !border-border !rounded-lg !transition-all !duration-200;
+  font-family: 'Questrial', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+.wallet-adapter-modal-list-item:hover {
+  @apply !bg-accent;
+}
